@@ -233,7 +233,7 @@ body.light-theme .blob {
 }
 
 .logo {
-    font-size: 1.5rem;
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
     font-weight: 800;
     color: var(--text-primary);
 }
@@ -367,16 +367,18 @@ body.light-theme .blob {
 }
 
 .hero-title {
-    font-size: 3.5rem;
+    font-size: clamp(2rem, 8vw, 3.5rem);
     line-height: 1.15;
     margin-bottom: 16px;
+    width: 100%;
 }
 
 .hero-tagline {
-    font-size: 1.8rem;
+    font-size: clamp(1.1rem, 5.5vw, 1.8rem);
     font-weight: 500;
     color: var(--text-primary);
     margin-bottom: 24px;
+    width: 100%;
 }
 
 .hero-description {
@@ -427,6 +429,7 @@ body.light-theme .blob {
 .code-editor-mock {
     width: 100%;
     max-width: 440px;
+    min-width: 0;
     background: #0f1322;
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-md);
@@ -468,6 +471,12 @@ body.light-theme .blob {
     line-height: 1.5;
     color: #cbd5e1;
     overflow-x: auto;
+}
+
+.editor-body pre {
+    margin: 0;
+    overflow-x: auto;
+    width: 100%;
 }
 
 .keyword { color: #f43f5e; }
@@ -891,7 +900,7 @@ body.light-theme .tag {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 30px;
 }
 
@@ -1164,11 +1173,11 @@ body.light-theme .project-tech span {
         align-items: center;
     }
     
-    .hero-title {
-        font-size: 3rem;
+    .hero-actions {
+        justify-content: center;
     }
     
-    .hero-actions {
+    .hero-socials {
         justify-content: center;
     }
     
@@ -1185,13 +1194,23 @@ body.light-theme .project-tech span {
         grid-template-columns: 1fr;
     }
     
-    .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
 }
 
 @media (max-width: 768px) {
+    .contact-cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        margin: 0 auto;
+    }
+    
+    .contact-card-item {
+        flex-direction: row;
+        text-align: left;
+        justify-content: flex-start;
+        padding: 20px;
+        gap: 20px;
+    }
+
     .mobile-menu-toggle {
         display: flex;
     }
@@ -1259,12 +1278,9 @@ body.light-theme .project-tech span {
 }
 
 @media (max-width: 480px) {
-    .hero-title {
-        font-size: 2.2rem;
-    }
-    
-    .hero-tagline {
-        font-size: 1.3rem;
+    .editor-body pre {
+        white-space: pre-wrap;
+        word-break: break-all;
     }
     
     .section-title {
